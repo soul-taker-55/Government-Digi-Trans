@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام الشكاوى والخدمات الرقمية</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #0a3559;
+      --accent: #dbe8f4;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success: #0f766e;
+      --telegram: #0088cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef3f9 0%, #f8fafc 100%);
+      color: var(--text);
+    }
+
+    .wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(15, 76, 129, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 28px 28px 22px;
+      text-align: center; /* توسيط المحتوى في الهيدر */
+    }
+
+    /* تنسيق الصورة المضافة */
+    .header img {
+      max-width: 120px;
+      height: auto;
+      margin-bottom: 15px;
+      border-radius: 12px;
+    }
+
+    .header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.4;
+    }
+
+    .header p {
+      margin: 0;
+      color: #e5eef7;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .form-body {
+      padding: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.1);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    button, .telegram-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .reset-btn {
+      background: #eef2f7;
+      color: #374151;
+    }
+
+    .reset-btn:hover {
+      background: #e5e7eb;
+    }
+
+    /* تنسيق زر التلغرام المضاف */
+    .telegram-btn {
+      background: var(--telegram);
+      color: white;
+    }
+
+    .telegram-btn:hover {
+      background: #0077b3;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #12304b;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--success);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 23px;
+      }
+
+      .form-body,
+      .header {
+        padding: 20px;
+      }
+      
+      .telegram-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="header">
+        <img src="Syrian-Citizen.png" alt="Syrian Citizen Logo">
+        <div class="badge">نموذج تجريبي للخدمات الرقمية</div>
+        <h1>نظام استقبال طلبات الخدمات والشكاوى</h1>
+        <p>
+          يرجى تعبئة النموذج التالي بدقة، وسيتم تسجيل الطلب وإحالته إلى الجهة المعنية،
+          مع إمكانية المتابعة لاحقا عبر رقم الطلب.
+        </p>
+      </div>
+
+      <div class="form-body">
+        <form id="complaintForm" action="https://n8n.progrex.site/webhook-test/complaint" method="POST">
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">الاسم الكامل</label>
+              <input id="fullName" name="fullName" type="text" placeholder="أدخل الاسم الكامل" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">رقم الهاتف</label>
+              <input id="phone" name="phone" type="tel" placeholder="09xxxxxxxx" required />
+            </div>
+
+            <div class="field">
+              <label for="governorate">المحافظة</label>
+              <input id="governorate" name="governorate" type="text" placeholder="مثال: حلب" required />
+            </div>
+
+            <div class="field">
+              <label for="area">المنطقة أو الحي</label>
+              <input id="area" name="area" type="text" placeholder="مثال: الحمدانية" required />
+            </div>
+
+            <div class="field full">
+              <label for="serviceType">اختر نوع الخدمة</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="" disabled selected>يرجى اختيار نوع الخدمة</option>
+                <option value="الكهرباء">الكهرباء</option>
+                <option value="المياه">المياه</option>
+                <option value="الطرق">الطرق</option>
+                <option value="النظافة">النظافة</option>
+                <option value="الصرف الصحي">الصرف الصحي</option>
+                <option value="الخدمات الصحية">الخدمات الصحية</option>
+                <option value="خدمة إدارية">خدمة إدارية</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="priority">درجة الأهمية</label>
+              <select id="priority" name="priority" required>
+                <option value="منخفضة">منخفضة</option>
+                <option value="متوسطة" selected>متوسطة</option>
+                <option value="مرتفعة">مرتفعة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contactMethod">طريقة استلام التحديثات</label>
+              <select id="contactMethod" name="contactMethod" required>
+                <option value="الهاتف">الهاتف</option>
+                <option value="البريد الإلكتروني">البريد الإلكتروني</option>
+                <option value="تيليجرام">تيليجرام</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="description">وصف الطلب أو الشكوى</label>
+              <textarea id="description" name="description" placeholder="اكتب تفاصيل المشكلة أو الطلب بشكل واضح ومختصر" required></textarea>
+              <div class="hint">يفضل ذكر المدة الزمنية للمشكلة، والموقع بدقة، وأي تفاصيل تساعد في سرعة المعالجة.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+            <button type="reset" class="reset-btn">مسح البيانات</button>
+            <a href="https://t.me/Syrian_Citizens_Bot" target="_blank" class="telegram-btn">الاشتراك في بوت التلغرام</a>
+          </div>
+
+          <div class="hint" id="loadingHint" style="display:none; margin-top:14px; color:#0f4c81; font-weight:700;">
+            جار إرسال الطلب وتحليل البيانات عبر النظام الذكي...
+          </div>
+
+          <div class="hint" style="margin-top:14px;">
+            ملاحظة: تم إعداد هذا النموذج لإرسال البيانات إلى Webhook خاص بـ n8n، واستقبال رد آلي وعرضه مباشرة للمستخدم.
+          </div>
+        </form>
+
+        <div class="note">
+          هذا النموذج مصمم لأغراض العرض والتجربة، ويمكن ربطه مباشرة لاحقا مع n8n أو Telegram أو البريد الإلكتروني أو نظام ذكاء اصطناعي لمعالجة الطلبات وتصنيفها وإرسال التحديثات للمستخدمين.
+        </div>
+
+        <div id="result" class="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('complaintForm');
+    const result = document.getElementById('result');
+    const loadingHint = document.getElementById('loadingHint');
+    const submitBtn = document.getElementById('submitBtn');
+    const webhookUrl = 'https://n8n.progrex.site/webhook/complaint';
+
+    function generateReference() {
+      const random = Math.floor(1000 + Math.random() * 9000);
+      return `REQ-2026-${random}`;
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const reference = generateReference();
+
+      const payload = {
+        reference,
+        fullName: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        governorate: document.getElementById('governorate').value.trim(),
+        area: document.getElementById('area').value.trim(),
+        serviceType: document.getElementById('serviceType').value,
+        priority: document.getElementById('priority').value,
+        contactMethod: document.getElementById('contactMethod').value,
+        description: document.getElementById('description').value.trim()
+      };
+
+      loadingHint.style.display = 'block';
+      result.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جار الإرسال...';
+
+      try {
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        result.style.display = 'block';
+        result.innerHTML = `
+          تم استلام طلبكم بنجاح.<br>
+          رقم الطلب: <strong>${data.reference || payload.reference}</strong><br>
+          نوع الخدمة: <strong>${data.serviceType || payload.serviceType}</strong><br>
+          درجة الأهمية: <strong>${data.priority || payload.priority}</strong><br>
+          التصنيف الذكي: <strong>${data.category || 'غير محدد'}</strong><br>
+          حالة الطلب الحالية: <strong>${data.status || 'قيد المراجعة'}</strong><br>
+          <br>
+          <strong>الرد الآلي:</strong><br>
+          ${data.reply || 'تم استلام الطلب وتحويله إلى الجهة المختصة.'}
+        `;
+      } catch (error) {
+        result.style.display = 'block';
+        result.innerHTML = `
+          تعذر إرسال الطلب إلى النظام حاليا.<br>
+          تم توليد رقم مرجعي محلي: <strong>${payload.reference}</strong><br>
+          يرجى التحقق من إعداد Webhook داخل n8n أو إعادة المحاولة لاحقا.
+        `;
+      } finally {
+        loadingHint.style.display = 'none';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'إرسال الطلب';
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  </script>
+</body>
+</html>
